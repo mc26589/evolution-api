@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  api:
+    container_name: evolution_api
+    # image: evoapicloud/evolution-api:latest
+    build: .
+    restart: always
+    # Removed dependencies on local redis/postgres since we use cloud/local-memory
+    # depends_on:
+    #   - redis
+    #   - evolution-postgres
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - evolution_instances:/evolution/instances
+    networks:
+      - evolution-net
+    env_file:
+      - .env
+    expose:
+      - "8080"
+
+  frontend:
+    container_name: evolution_frontend
+    image: evoapicloud/evolution-manager:latest
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - evolution-net
+
+volumes:
+  evolution_instances:
+
+networks:
+  evolution-net:
+    name: evolution-net
+    driver: bridge

@@ -5,6 +5,7 @@ import {
   evoaiController,
   evolutionBotController,
   flowiseController,
+  geminiController,
   n8nController,
   openaiController,
   typebotController,
@@ -102,6 +103,8 @@ export class ChatbotController {
     n8nController.emit(emitData);
 
     evoaiController.emit(emitData);
+
+    geminiController.emit(emitData);
 
     flowiseController.emit(emitData);
   }

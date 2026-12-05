@@ -329,7 +329,8 @@ export type Chatwoot = {
     PLACEHOLDER_MEDIA_MESSAGE: boolean;
   };
 };
-export type Openai = { ENABLED: boolean; API_KEY_GLOBAL?: string };
+export type Openai = { ENABLED: boolean; API_KEY_GLOBAL?: string; BASE_URL?: string };
+export type Gemini = { ENABLED: boolean; API_KEY_GLOBAL?: string };
 export type Dify = { ENABLED: boolean };
 export type N8n = { ENABLED: boolean };
 export type Evoai = { ENABLED: boolean };
@@ -414,6 +415,7 @@ export interface Env {
   TYPEBOT: Typebot;
   CHATWOOT: Chatwoot;
   OPENAI: Openai;
+  GEMINI: Gemini;
   DIFY: Dify;
   N8N: N8n;
   EVOAI: Evoai;
@@ -825,7 +827,12 @@ export class ConfigService {
       },
       OPENAI: {
         ENABLED: process.env?.OPENAI_ENABLED === 'true',
-        API_KEY_GLOBAL: process.env?.OPENAI_API_KEY_GLOBAL || null,
+        API_KEY_GLOBAL: process.env?.OPENAI_API_KEY_GLOBAL,
+        BASE_URL: process.env?.OPENAI_BASE_URL,
+      },
+      GEMINI: {
+        ENABLED: process.env?.GEMINI_ENABLED === 'true',
+        API_KEY_GLOBAL: process.env?.GEMINI_API_KEY_GLOBAL,
       },
       DIFY: {
         ENABLED: process.env?.DIFY_ENABLED === 'true',
